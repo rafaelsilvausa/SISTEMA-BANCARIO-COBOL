@@ -1,0 +1,61 @@
+>>SOURCE FORMAT FREE
+IDENTIFICATION DIVISION.
+PROGRAM-ID. BANK01COBOL.
+AUTHOR. RAFAEL.
+DATA DIVISION.
+
+WORKING-STORAGE SECTION.
+    01 SALDO PIC 9(7)V99 VALUE 1000.00.
+    01 DEPOSITO  PIC  9(7)V99.
+    01 SAQUE PIC 9(7)V99.
+    01 OPCAO PIC 9(7).
+    
+PROCEDURE DIVISION.
+MAIN.
+    PERFORM ROT-MENU
+    STOP RUN.
+
+ROT-MENU.
+    DISPLAY"========================================".
+    DISPLAY"         BEM VINDO AO BANKCOBOL".
+    DISPLAY"========================================".
+    DISPLAY"INFORME A OPERACAO DESEJADA: ".
+    DISPLAY"---------------------------------------------".
+    DISPLAY"1 - PARA VER SALDO EM CONTA.".
+    DISPLAY"---------------------------------------------".
+    DISPLAY"2 - PARA DEPOSITO EM CONTA.".
+    DISPLAY"---------------------------------------------".
+    DISPLAY"3 - PARA SAQUE.".
+    DISPLAY"---------------------------------------------".
+    DISPLAY"0 - PARA SAIR.".
+    ACCEPT OPCAO.
+    
+    EVALUATE OPCAO
+        WHEN 1
+            PERFORM ROT-SALDO
+        WHEN 2
+            PERFORM ROT-DEPOSITO
+        WHEN 3
+            PERFORM ROT-SAQUE
+        WHEN 0
+            DISPLAY"SAINDO...."
+        WHEN OTHER
+            DISPLAY"OPCAO INVALIDA".
+    END-EVALUETE.       
+        
+    ROT-SALDO.
+        DISPLAY"SEU SALDO ATUAL: "SALDO.
+        PERFORM ROT-MENU.
+    
+    ROT-DEPOSITO.
+        DISPLAY"INFORME O VALOR QUE DESEJA DEPOSITAR:".
+        ACCEPT DEPOSITO
+        COMPUTE SALDO = SALDO + DEPOSITO
+        DISPLAY"SEU NOVO SALDO: "SALDO.
+        PERFORM ROT-MENU.
+    ROT-SAQUE.
+        DISPLAY"INFORME O VALOR QUE VOCE DESEJA SACAR:".
+        ACCEPT SAQUE
+        COMPUTE SALDO = SALDO - SAQUE.
+        DISPLAY"SEU NOVO SALDO: "SALDO.
+        
